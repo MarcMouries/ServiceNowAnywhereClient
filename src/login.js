@@ -5,7 +5,7 @@ import { EVENT_AUTH_FAILED } from './EventTypes';
 import { EventEmitter } from './EventEmitter';
 
 document.addEventListener('DOMContentLoaded', async () => {
-  console.log('%c⑪ DOM Content Loaded', LOG_STYLE);
+  console.log('%c⑪ Login: DOM Content Loaded', LOG_STYLE);
   const loginButton = document.getElementById('login_button');
   if (loginButton) {
     loginButton.addEventListener('click', async (e) => {
@@ -13,7 +13,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       console.log('%c⑫ User clicked on log in', LOG_STYLE);
       const username = document.getElementById('user_name').value;
       const password = document.getElementById('user_password').value;
-      //await authenticateUser(username, password);
       await dataService.authenticateUser(username, password);
     });
 
