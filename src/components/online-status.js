@@ -34,6 +34,9 @@ class OnlineStatus extends HTMLElement {
         padding: 5px 10px;
         z-index: 1000;
       }
+      .online-status span  {
+        padding-left: 5px;
+      }
       .online-status img {
         margin-right: 5px;
         width: 20px;
