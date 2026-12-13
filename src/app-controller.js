@@ -78,6 +78,7 @@ class AppController {
               const userAvatar = document.createElement("user-avatar");
               userAvatar.setAttribute("name", name);
               userAvatar.setAttribute("src", avatarURL);
+              userAvatar.setAttribute("background-color", "#ff0000");
               tauriToolbar.appendChild(userAvatar);
             } else {
               console.log("Tauri Toolbar not found");
