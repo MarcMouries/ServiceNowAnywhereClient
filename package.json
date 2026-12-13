@@ -8,9 +8,10 @@
     "build": "bun build ./src/bundle.js --outfile=./dist/bundle.js && bun run copy-assets.js"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.0.0-rc.1"
+    "@tauri-apps/cli": "^2.8.0",
+    "typescript": "^5.9.2"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2.0.0-rc.0"
+    "@tauri-apps/api": "^2.8.0"
   }
 }

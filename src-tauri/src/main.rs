@@ -90,7 +90,7 @@ fn main() {
 
 fn main() {
     tauri::Builder::default()
-        .setup(|app| Ok(()))
+        .setup(|_app| Ok(()))
         .plugin(tauri_plugin_shell::init())
         .invoke_handler(tauri::generate_handler![greet, initialize_app])
         .run(tauri::generate_context!())

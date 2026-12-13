@@ -86,19 +86,21 @@ template.innerHTML = `
     <div class="table-container"></div>
 `;
 
-class AppContent extends HTMLElement {
+class TableContent extends HTMLElement {
     constructor() {
         super();
         this.attachShadow({ mode: "open" });
         this.shadowRoot.appendChild(template.content.cloneNode(true));
 
-        EventEmitter.on(EVENT_RECORD_LIST_UPDATED, ({ itemName, records }) => {
-            console.log(`%c⑩ Updating content for: ${itemName}`, "color: white; background: darkblue;");
-            this.setContent(itemName, records);
-        });
+        EventEmitter.on(EVENT_RECORD_LIST_UPDATED, (payload) => {
+            console.log(`%c⑩ Updating content for: ${payload.tableName}`, "color: white; background: darkblue;");
+            this.setContent(payload.tableName, payload.recordsList);
+          });
     }
 
-    setContent(appName, data) {
+    setContent(tableName, data) {
+      console.log(`TableContent setContent for: ${tableName}`);
+      console.log("setContent", data);
         const contentDiv = this.shadowRoot.querySelector(".table-container");
         let tableHeaders = data.fields.map((field) => `<th>${field}</th>`).join("");
         let tableRows = data.records.map((record, index) => `
@@ -137,4 +139,4 @@ class AppContent extends HTMLElement {
        }
      }
 
-customElements.define("table-content", AppContent);
+customElements.define("table-content", TableContent);

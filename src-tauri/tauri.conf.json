@@ -21,6 +21,7 @@
     }
   },
   "build": {
+   
     "frontendDist": "../dist/"
   },
   "bundle": {
